@@ -22,3 +22,4 @@ venv/
 # Editor files
 .vscode/
 .idea/
+data/
