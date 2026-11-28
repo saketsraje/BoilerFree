@@ -217,3 +217,97 @@ footer p {
     color: #d7aa4a;
     border-color: #202020;
 }
+
+
+.nearby-form {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.nearby-form h3 {
+    margin: 0 0 10px;
+    font-size: 19px;
+}
+
+.nearby-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.nearby-controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    max-width: 100%;
+}
+
+.nearby-controls select,
+.nearby-controls button {
+    font: inherit;
+    padding: 8px;
+    border: 1px solid #d6d2c8;
+    border-radius: 5px;
+    max-width: 100%;
+    background-color: white;
+    color: #222;
+}
+
+.nearby-controls button {
+    background-color: #202020;
+    color: #d7aa4a;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.nearby-controls a {
+    color: #765019;
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+.nearby-note {
+    color: #555;
+    font-size: 13px;
+    margin: 8px 0 0;
+}
+
+.event-card .event-distance {
+    color: #85631d;
+    font-weight: bold;
+}
+
+/* Keep the optional location controls separate from the perk filters. */
+.nearby-toggle {
+    display: inline-block;
+    background-color: white;
+    color: #765019;
+    border: 1px solid #d6d2c8;
+    border-radius: 5px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nearby-toggle:hover {
+    background-color: #fff0d1;
+}
+
+.nearby-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.nearby-heading h3 {
+    margin: 0;
+}

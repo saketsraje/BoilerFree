@@ -1,0 +1,167 @@
+{
+    "BCC": {
+        "name": "Black Cultural Center",
+        "latitude": 40.42753,
+        "longitude": -86.91952,
+        "aliases": [
+            "Black Cultural Center"
+        ],
+        "source": "https://mapcarta.com/W158620074"
+    },
+    "BIDC": {
+        "name": "Bechtel Innovation Design Center",
+        "latitude": 40.42752,
+        "longitude": -86.9188,
+        "aliases": [
+            "Bechtel Innovation Design Center"
+        ],
+        "source": "https://mapcarta.com/W693623661"
+    },
+    "BRNG": {
+        "name": "Beering Hall",
+        "latitude": 40.42558,
+        "longitude": -86.91606,
+        "aliases": [
+            "Beering Hall"
+        ],
+        "source": "https://mapcarta.com/W117147176"
+    },
+    "CL50": {
+        "name": "Class of 1950 Lecture Hall",
+        "latitude": 40.42635,
+        "longitude": -86.91506,
+        "aliases": [
+            "Class of 1950"
+        ],
+        "source": "https://mapcarta.com/W309492283"
+    },
+    "GRIS": {
+        "name": "Grissom Hall",
+        "latitude": 40.42644,
+        "longitude": -86.91092,
+        "aliases": [
+            "Grissom Hall"
+        ],
+        "source": "https://mapcarta.com/W117146493"
+    },
+    "HAMP": {
+        "name": "Hampton Hall",
+        "latitude": 40.43024,
+        "longitude": -86.91477,
+        "aliases": [
+            "Hampton Hall"
+        ],
+        "source": "https://mapcarta.com/W117146495"
+    },
+    "HIKS": {
+        "name": "Hicks Undergraduate Library",
+        "latitude": 40.42454,
+        "longitude": -86.91266,
+        "aliases": [
+            "Hicks Undergraduate Library"
+        ],
+        "source": "https://mapcarta.com/W158307900"
+    },
+    "KRAN": {
+        "name": "Krannert Building",
+        "latitude": 40.42368,
+        "longitude": -86.91094,
+        "aliases": [
+            "Krannert Building"
+        ],
+        "source": "https://mapcarta.com/W117396623"
+    },
+    "LILY": {
+        "name": "Lilly Hall",
+        "latitude": 40.42323,
+        "longitude": -86.91825,
+        "aliases": [
+            "Lilly Hall",
+            "Lilly"
+        ],
+        "source": "https://mapcarta.com/W117396614"
+    },
+    "LYLE": {
+        "name": "Lyles-Porter Hall",
+        "latitude": 40.42093,
+        "longitude": -86.91676,
+        "aliases": [
+            "Lyles Porter Hall"
+        ],
+        "source": "https://mapcarta.com/W886348186"
+    },
+    "MSEE": {
+        "name": "Materials Science and Electrical Engineering",
+        "latitude": 40.42934,
+        "longitude": -86.91267,
+        "aliases": [
+            "Materials and Electrical Engineering Building",
+            "Materials Science and Electrical Engineering"
+        ],
+        "source": "https://mapcarta.com/W158307858"
+    },
+    "PMU": {
+        "name": "Purdue Memorial Union",
+        "latitude": 40.4248,
+        "longitude": -86.911,
+        "aliases": [
+            "Purdue Memorial Union"
+        ],
+        "source": "https://en.wikipedia.org/wiki/Purdue_Memorial_Union"
+    },
+    "RAWL": {
+        "name": "Rawls Hall",
+        "latitude": 40.42369,
+        "longitude": -86.90978,
+        "aliases": [
+            "Rawls Hall",
+            "Rawls"
+        ],
+        "source": "https://mapcarta.com/W117396593"
+    },
+    "SMTH": {
+        "name": "Smith Hall",
+        "latitude": 40.4234,
+        "longitude": -86.91687,
+        "aliases": [
+            "Smith Hall"
+        ],
+        "source": "https://mapcarta.com/W117396598"
+    },
+    "STON": {
+        "name": "Stone Hall",
+        "latitude": 40.42467,
+        "longitude": -86.91538,
+        "aliases": [
+            "Stone Hall"
+        ],
+        "source": "https://mapcarta.com/W117147178"
+    },
+    "UNIV": {
+        "name": "University Hall",
+        "latitude": 40.42527,
+        "longitude": -86.91519,
+        "aliases": [
+            "University Hall"
+        ],
+        "source": "https://mapcarta.com/W158307901"
+    },
+    "WALC": {
+        "name": "Wilmeth Active Learning Center",
+        "latitude": 40.42739,
+        "longitude": -86.91323,
+        "aliases": [
+            "Wilmeth Active Learning Center"
+        ],
+        "source": "https://mapcarta.com/W508846031"
+    },
+    "WTHR": {
+        "name": "Wetherill Laboratory",
+        "latitude": 40.42647,
+        "longitude": -86.9131,
+        "aliases": [
+            "Wetherill Laboratory"
+        ],
+        "source": "https://mapcarta.com/W117146489"
+    }
+}

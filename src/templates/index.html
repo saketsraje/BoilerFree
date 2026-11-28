@@ -25,11 +25,47 @@
             {% endif %}
 
             <nav class="filters" aria-label="Filter events by perk">
-                <a class="filter-tab{% if perk_filter == 'all' %} active{% endif %}" href="{{ url_for('index', perk='all') }}"{% if perk_filter == 'all' %} aria-current="page"{% endif %}>All Events</a>
-                <a class="filter-tab{% if perk_filter == 'food' %} active{% endif %}" href="{{ url_for('index', perk='food') }}"{% if perk_filter == 'food' %} aria-current="page"{% endif %}>Free Food</a>
-                <a class="filter-tab{% if perk_filter == 'stuff' %} active{% endif %}" href="{{ url_for('index', perk='stuff') }}"{% if perk_filter == 'stuff' %} aria-current="page"{% endif %}>Free Stuff</a>
-                <a class="filter-tab{% if perk_filter == 'both' %} active{% endif %}" href="{{ url_for('index', perk='both') }}"{% if perk_filter == 'both' %} aria-current="page"{% endif %}>Both Perks</a>
+                <!--Active perk filter tabs based on distance and perk selection-->
+                <a class="filter-tab{% if perk_filter == 'all' %} active{% endif %}" href="{{ url_for('index', perk='all', nearby=1 if nearby_enabled else none, building=building or none, radius=radius if building else none) }}"{% if perk_filter == 'all' %} aria-current="page"{% endif %}>All Events</a>
+                <a class="filter-tab{% if perk_filter == 'food' %} active{% endif %}" href="{{ url_for('index', perk='food', nearby=1 if nearby_enabled else none, building=building or none, radius=radius if building else none) }}"{% if perk_filter == 'food' %} aria-current="page"{% endif %}>Free Food</a>
+                <a class="filter-tab{% if perk_filter == 'stuff' %} active{% endif %}" href="{{ url_for('index', perk='stuff', nearby=1 if nearby_enabled else none, building=building or none, radius=radius if building else none) }}"{% if perk_filter == 'stuff' %} aria-current="page"{% endif %}>Free Stuff</a>
+                <a class="filter-tab{% if perk_filter == 'both' %} active{% endif %}" href="{{ url_for('index', perk='both', nearby=1 if nearby_enabled else none, building=building or none, radius=radius if building else none) }}"{% if perk_filter == 'both' %} aria-current="page"{% endif %}>Both Perks</a>
             </nav>
+
+            {% if not nearby_enabled %}
+                <a class="nearby-toggle" href="{{ url_for('index', perk=perk_filter, nearby=1) }}">Find nearby events</a>
+            {% else %}
+            <form class="nearby-form" action="{{ url_for('index') }}" method="get">
+                <div class="nearby-heading">
+                    <h3>Find nearby events</h3>
+                    <a class="nearby-toggle" href="{{ url_for('index', perk=perk_filter) }}">Turn off nearby events</a>
+                </div>
+                <input type="hidden" name="nearby" value="1">
+                <input type="hidden" name="perk" value="{{ perk_filter }}">
+                <div class="nearby-controls">
+                    <label for="building">Your campus building
+                        <select id="building" name="building" required>
+                            <option value=""{% if not building %} selected{% endif %} disabled>Choose a building</option>
+                            {% for code, info in buildings.items() %}
+                                <option value="{{ code }}"{% if code == building %} selected{% endif %}>{{ code }} - {{ info.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                    <label for="radius">Maximum distance
+                        <select id="radius" name="radius">
+                            {% for value, label in distance_choices.items() %}
+                                <option value="{{ value }}"{% if value == radius %} selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                    <button type="submit">Apply</button>
+                </div>
+                <p class="nearby-note">West Lafayette only. Approximate straight-line distances and not walking routes. Only mapped locations appear after you apply a building.</p>
+                {% if building %}
+                    <p class="nearby-note">{{ unknown_locations }} event(s) excluded because their location is unmapped, ambiguous or outside the supported campus.</p>
+                {% endif %}
+            </form>
+            {% endif %}
 
             {% if not groups %}
                 <p class="empty-state">No upcoming events match this filter. Check back later!</p>
@@ -42,7 +78,7 @@
                         {% for event in group.events %}
                             <article class="event-card">
                                 <div>
-                                    <time datetime="{{ event.starts_at_local }}">{{ event.time }} ET</time>
+                                    <time datetime="{{ event.starts_at_local }}">{% if building %}{{ event.day_heading }} &middot; {% endif %}{{ event.time }} ET</time>
                                     {% if event.is_new %}
                                         <span class="new-tag">New</span>
                                     {% endif %}
@@ -50,6 +86,10 @@
                                 <h4>{{ event.name }}</h4>
                                 <p class="organizer">{{ event.organization }}</p>
                                 <p>Location: {{ event.location }}</p>
+                                
+                                {% if building and event.distance_m is not none %}
+                                    <p class="event-distance">{% if event.distance_m == 0 %}At or near {{ event.building_code }}{% else %}Approx. {{ event.distance_m }} m away &middot; {{ event.building_code }}{% endif %}</p>
+                                {% endif %}
 
                                 <div class="card-bottom">
                                     <div class="perks">
