@@ -3,8 +3,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 import sqlite3
 
-from flask import Flask, render_template, request
-from .store_events import PURDUE_TZ, get_upcoming_events
+from flask import Flask, render_template, request, jsonify
+from .store_events import PURDUE_TZ, PERK_CHOICES, get_upcoming_events
+
+from .nearby_events import BUILDINGS, DISTANCE_CHOICES, nearby_events
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DATABASE = PROJECT_ROOT / "data" / "events.db"
@@ -24,7 +26,9 @@ def format_event(event):
         "day_key": start.date().isoformat(),
         "day_heading": f"{start:%A, %B} {start.day}",
         "starts_at_local": start.isoformat(),
-        "time": start.strftime("%I:%M %p").lstrip("0")
+        "time": start.strftime("%I:%M %p").lstrip("0"),
+        "distance_m": event.get("distance_m"),
+        "building_code": event.get("building_code")
     }
 
 
@@ -63,13 +67,27 @@ def create_app(db_path=None):
 
         # If the perk filter is not valid, default to "all".
         # Prevents website from crashing.
-        if perk not in ("all", "food", "stuff", "both"):
+        if perk not in PERK_CHOICES:
             perk = "all"
+
+        # Proximity is an opt-in feature. Event browsing stays chronological.
+        nearby_enabled = request.args.get("nearby") == "1"
+        building = request.args.get("building", "").strip().upper() if nearby_enabled else ""
+        if building not in BUILDINGS:
+            building = ""
+        radius = request.args.get("radius", "500") if nearby_enabled else "500"
+        if radius not in DISTANCE_CHOICES:
+            radius = "500"
+
+        unknown_locations = 0
 
         path = Path(app.config["DATABASE_PATH"])
         groups = []
         total = 0
         last_checked = None
+
+        latest = None
+
         error = None
 
         if not path.is_file():
@@ -80,6 +98,9 @@ def create_app(db_path=None):
                 db_uri = path.as_uri() + "?mode=ro"
                 connection = sqlite3.connect(db_uri, uri=True)
                 try:
+                    # Read the events and update time from the same snapshot.
+                    connection.execute("BEGIN")
+
                     events = get_upcoming_events(connection, perk=perk, now=now)
                     latest = connection.execute(
                         "SELECT MAX(last_seen_utc) FROM events"
@@ -94,12 +115,22 @@ def create_app(db_path=None):
                     if start >= now:
                         upcoming.append(event)
 
-                groups = group_events(upcoming)
+                if building:
+                    upcoming, unknown_locations = nearby_events(upcoming, building, radius)
+                    if upcoming:
+                        # Keep distance order across dates in the nearby view.
+                        groups = [{
+                            "heading": "Nearest events first",
+                            "events": [format_event(event) for event in upcoming]
+                        }]
+                else:
+                    groups = group_events(upcoming)
+
                 total = len(upcoming)
 
                 if latest:
                     synced = datetime.fromisoformat(latest).astimezone(PURDUE_TZ)
-                    last_checked = f"{synced:%b} {synced.day}, {synced:%I:%M %p}"
+                    last_checked = f"{synced:%b} {synced.day}, {synced:%I:%M:%S %p}"
 
             except (sqlite3.Error, ValueError, KeyError, TypeError) as exc:
                 app.logger.warning("Could not read event database: %s", exc)
@@ -107,15 +138,36 @@ def create_app(db_path=None):
                 groups = []
                 total = 0
                 last_checked = None
+                latest = None
 
         page = render_template(
             "index.html", groups=groups, total=total,
-            last_checked=last_checked, error=error, perk_filter=perk
+            last_checked=last_checked, error=error, perk_filter=perk, latest=latest,
+            buildings=BUILDINGS, building=building, radius=radius,
+            nearby_enabled=nearby_enabled,
+            distance_choices=DISTANCE_CHOICES, unknown_locations=unknown_locations
         )
 
         if error:
             return page, 503
         return page
+
+    @app.route("/update-status")
+    def update_status():
+        path = Path(app.config["DATABASE_PATH"])
+
+        try:
+            connection = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)
+            try:
+                latest = connection.execute(
+                    "SELECT MAX(last_seen_utc) FROM events"
+                ).fetchone()[0]
+            finally:
+                connection.close()
+        except sqlite3.Error:
+            return jsonify({"latest": None}), 503
+
+        return jsonify({"latest": latest})
 
     return app
 
