@@ -188,3 +188,32 @@ footer p {
         grid-template-columns: 1fr;
     }
 }
+
+/* Let the filters wrap so they fit on smaller screens. */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.filter-tab {
+    background-color: white;
+    color: #222;
+    border: 1px solid #d6d2c8;
+    border-radius: 5px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.filter-tab:hover {
+    background-color: #fff0d1;
+}
+
+.filter-tab.active {
+    background-color: #202020;
+    color: #d7aa4a;
+    border-color: #202020;
+}

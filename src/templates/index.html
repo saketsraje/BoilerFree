@@ -24,8 +24,15 @@
                 <p class="updated">Database last updated {{ last_checked }} ET</p>
             {% endif %}
 
+            <nav class="filters" aria-label="Filter events by perk">
+                <a class="filter-tab{% if perk_filter == 'all' %} active{% endif %}" href="{{ url_for('index', perk='all') }}"{% if perk_filter == 'all' %} aria-current="page"{% endif %}>All Events</a>
+                <a class="filter-tab{% if perk_filter == 'food' %} active{% endif %}" href="{{ url_for('index', perk='food') }}"{% if perk_filter == 'food' %} aria-current="page"{% endif %}>Free Food</a>
+                <a class="filter-tab{% if perk_filter == 'stuff' %} active{% endif %}" href="{{ url_for('index', perk='stuff') }}"{% if perk_filter == 'stuff' %} aria-current="page"{% endif %}>Free Stuff</a>
+                <a class="filter-tab{% if perk_filter == 'both' %} active{% endif %}" href="{{ url_for('index', perk='both') }}"{% if perk_filter == 'both' %} aria-current="page"{% endif %}>Both Perks</a>
+            </nav>
+
             {% if not groups %}
-                <p class="empty-state">No upcoming events. Check back later!</p>
+                <p class="empty-state">No upcoming events match this filter. Check back later!</p>
             {% endif %}
 
             {% for group in groups %}

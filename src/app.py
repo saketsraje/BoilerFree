@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import sqlite3
 
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 from .store_events import PURDUE_TZ, get_upcoming_events
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -59,6 +59,13 @@ def create_app(db_path=None):
     @app.route("/")
     def index():
         now = app.config["NOW_PROVIDER"]()
+        perk = request.args.get("perk", "all").strip().lower()
+
+        # If the perk filter is not valid, default to "all".
+        # Prevents website from crashing.
+        if perk not in ("all", "food", "stuff", "both"):
+            perk = "all"
+
         path = Path(app.config["DATABASE_PATH"])
         groups = []
         total = 0
@@ -73,7 +80,7 @@ def create_app(db_path=None):
                 db_uri = path.as_uri() + "?mode=ro"
                 connection = sqlite3.connect(db_uri, uri=True)
                 try:
-                    events = get_upcoming_events(connection, now=now)
+                    events = get_upcoming_events(connection, perk=perk, now=now)
                     latest = connection.execute(
                         "SELECT MAX(last_seen_utc) FROM events"
                     ).fetchone()[0]
@@ -103,7 +110,7 @@ def create_app(db_path=None):
 
         page = render_template(
             "index.html", groups=groups, total=total,
-            last_checked=last_checked, error=error
+            last_checked=last_checked, error=error, perk_filter=perk
         )
 
         if error:
