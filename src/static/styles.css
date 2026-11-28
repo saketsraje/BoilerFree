@@ -1,0 +1,190 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #f8f7f2;
+    color: #222;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+header {
+    background-color: #202020;
+    color: white;
+    border-bottom: 4px solid #d7aa4a;
+    padding: 24px 0;
+}
+
+header h1 {
+    font-size: 36px;
+    margin: 0;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+header h1 span {
+    color: #d7aa4a;
+}
+
+header p {
+    margin: 4px 0 0;
+    color: #eee;
+}
+
+main.container {
+    padding-top: 24px;
+    padding-bottom: 32px;
+}
+
+h2 {
+    font-size: 28px;
+    margin: 0 0 6px;
+}
+
+.summary,
+.updated {
+    margin: 4px 0;
+    color: #555;
+}
+
+.updated {
+    font-size: 13px;
+}
+
+.day-group {
+    margin-top: 28px;
+}
+
+.day-group h3 {
+    border-bottom: 1px solid #d6d2c8;
+    padding-bottom: 8px;
+    margin: 0 0 12px;
+    font-size: 19px;
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.event-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    overflow-wrap: anywhere;
+}
+
+.event-card time {
+    color: #85631d;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.event-card h4 {
+    font-size: 18px;
+    margin: 10px 0 4px;
+}
+
+.event-card p {
+    color: #555;
+    font-size: 14px;
+    margin: 4px 0;
+}
+
+.new-tag {
+    background-color: #e5f2e3;
+    color: #34612f;
+    font-size: 12px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-left: 8px;
+}
+
+/* Helps keep the links aligned even when event names have different lengths. */
+.card-bottom {
+    margin-top: auto;
+    padding-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.perks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.perk-tag {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.food {
+    background-color: #fff0d1;
+    color: #765019;
+}
+
+.stuff {
+    background-color: #e9edf6;
+    color: #364e75;
+}
+
+.card-bottom a,
+footer a {
+    color: #765019;
+}
+
+.card-bottom a {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+a:focus-visible {
+    outline: 2px solid #a37b28;
+    outline-offset: 3px;
+}
+
+.empty-state {
+    background-color: white;
+    border: 1px solid #ddd;
+    padding: 20px;
+}
+
+footer p {
+    border-top: 1px solid #ddd;
+    padding: 16px 0;
+    color: #555;
+    font-size: 13px;
+}
+
+/* Two cards side by side would be too narrow on a phone, hence more responsive.*/
+@media (max-width: 650px) {
+    .container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .event-grid {
+        grid-template-columns: 1fr;
+    }
+}

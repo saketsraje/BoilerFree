@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BoilerFree | Purdue Events</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="{{ url_for('index') }}">Boiler<span>Free</span></a></h1>
+            <p>Find free food and free stuff at Purdue.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2>Upcoming events</h2>
+        {% if error %}
+            <p class="empty-state" role="alert">{{ error }}</p>
+        {% else %}
+            <p class="summary"><strong>{{ total }}</strong> upcoming events &middot; Eastern Time</p>
+            {% if last_checked %}
+                <p class="updated">Database last updated {{ last_checked }} ET</p>
+            {% endif %}
+
+            {% if not groups %}
+                <p class="empty-state">No upcoming events. Check back later!</p>
+            {% endif %}
+
+            {% for group in groups %}
+                <section class="day-group">
+                    <h3>{{ group.heading }}</h3>
+                    <div class="event-grid">
+                        {% for event in group.events %}
+                            <article class="event-card">
+                                <div>
+                                    <time datetime="{{ event.starts_at_local }}">{{ event.time }} ET</time>
+                                    {% if event.is_new %}
+                                        <span class="new-tag">New</span>
+                                    {% endif %}
+                                </div>
+                                <h4>{{ event.name }}</h4>
+                                <p class="organizer">{{ event.organization }}</p>
+                                <p>Location: {{ event.location }}</p>
+
+                                <div class="card-bottom">
+                                    <div class="perks">
+                                        {% for perk in event.perks %}
+                                            {% if perk == 'Free Food' %}
+                                                <span class="perk-tag food">{{ perk }}</span>
+                                            {% else %}
+                                                <span class="perk-tag stuff">{{ perk }}</span>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                    <a href="{{ event.url }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ event.name }} on BoilerLink">View event</a>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endfor %}
+        {% endif %}
+    </main>
+
+    <footer class="container">
+        <p>BoilerFree | Independent student project | Event data from <a href="https://boilerlink.purdue.edu/Events">BoilerLink</a></p>
+    </footer>
+</body>
+</html>
