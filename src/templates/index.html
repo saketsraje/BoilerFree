@@ -74,5 +74,29 @@
     <footer class="container">
         <p>BoilerFree | Independent student project | Event data from <a href="https://boilerlink.purdue.edu/Events">BoilerLink</a></p>
     </footer>
+
+    <script>
+        const lastUpdate = {{ latest | default(none) | tojson }};
+
+        // Check the database timestamp instead of reloading the page every few seconds.
+        async function checkForUpdate() {
+            try {
+                const response = await fetch("{{ url_for('update_status') }}", {cache: "no-store"});
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.latest && data.latest !== lastUpdate) {
+                        window.location.reload();
+                        return;
+                    }
+                }
+            } catch (error) {
+                // Keep the current events visible if the server is unavailable.
+            }
+            setTimeout(checkForUpdate, 5000);
+        }
+
+        setTimeout(checkForUpdate, 5000);
+    </script>
+
 </body>
 </html>

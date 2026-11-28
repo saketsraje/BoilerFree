@@ -128,6 +128,7 @@ class AppTests(unittest.TestCase):
         response = self.client.get("/static/styles.css")
         self.assertEqual(response.status_code, 200)
         self.assertIn(".event-card", response.get_data(as_text=True))
+        response.close()
 
 
 if __name__ == "__main__":

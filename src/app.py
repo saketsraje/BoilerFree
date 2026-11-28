@@ -3,8 +3,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 import sqlite3
 
-from flask import Flask, render_template, request
-from .store_events import PURDUE_TZ, get_upcoming_events
+from flask import Flask, render_template, request, jsonify
+from .store_events import PURDUE_TZ, PERK_CHOICES, get_upcoming_events
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DATABASE = PROJECT_ROOT / "data" / "events.db"
@@ -63,13 +63,16 @@ def create_app(db_path=None):
 
         # If the perk filter is not valid, default to "all".
         # Prevents website from crashing.
-        if perk not in ("all", "food", "stuff", "both"):
+        if perk not in PERK_CHOICES:
             perk = "all"
 
         path = Path(app.config["DATABASE_PATH"])
         groups = []
         total = 0
         last_checked = None
+
+        latest = None
+
         error = None
 
         if not path.is_file():
@@ -80,6 +83,9 @@ def create_app(db_path=None):
                 db_uri = path.as_uri() + "?mode=ro"
                 connection = sqlite3.connect(db_uri, uri=True)
                 try:
+                    # Read the events and update time from the same snapshot.
+                    connection.execute("BEGIN")
+
                     events = get_upcoming_events(connection, perk=perk, now=now)
                     latest = connection.execute(
                         "SELECT MAX(last_seen_utc) FROM events"
@@ -99,7 +105,7 @@ def create_app(db_path=None):
 
                 if latest:
                     synced = datetime.fromisoformat(latest).astimezone(PURDUE_TZ)
-                    last_checked = f"{synced:%b} {synced.day}, {synced:%I:%M %p}"
+                    last_checked = f"{synced:%b} {synced.day}, {synced:%I:%M:%S %p}"
 
             except (sqlite3.Error, ValueError, KeyError, TypeError) as exc:
                 app.logger.warning("Could not read event database: %s", exc)
@@ -107,15 +113,33 @@ def create_app(db_path=None):
                 groups = []
                 total = 0
                 last_checked = None
+                latest = None
 
         page = render_template(
             "index.html", groups=groups, total=total,
-            last_checked=last_checked, error=error, perk_filter=perk
+            last_checked=last_checked, error=error, perk_filter=perk, latest=latest
         )
 
         if error:
             return page, 503
         return page
+
+    @app.route("/update-status")
+    def update_status():
+        path = Path(app.config["DATABASE_PATH"])
+
+        try:
+            connection = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)
+            try:
+                latest = connection.execute(
+                    "SELECT MAX(last_seen_utc) FROM events"
+                ).fetchone()[0]
+            finally:
+                connection.close()
+        except sqlite3.Error:
+            return jsonify({"latest": None}), 503
+
+        return jsonify({"latest": latest})
 
     return app
 
