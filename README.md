@@ -23,7 +23,7 @@ My Minimum Viable Product (MVP) will include:
 
 ### System Architecture
 
-![BoilerFree System Architecture](docs/BoilerFree_System_Diagram.png)
+![BoilerFree System Architecture](<docs/System Architecture - CS193 Project.drawio.png>)
 
 The system consists of two main processes: automated event collection using Bash and Python, and a student-facing Flask web interface connected through a shared SQLite database.
 
